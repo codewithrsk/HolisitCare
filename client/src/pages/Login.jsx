@@ -108,11 +108,8 @@ const Login = () => {
       /*
         Remove this after connecting your API.
       */
-
     } catch (err) {
-      setError(
-        err.message || "Something went wrong. Please try again."
-      );
+      setError(err.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -142,7 +139,6 @@ const Login = () => {
         py-10
       "
     >
-
       {/* =====================================================
           BACKGROUND DECORATION
       ===================================================== */}
@@ -204,9 +200,7 @@ const Login = () => {
       >
         <FaArrowLeft />
 
-        <span className="hidden sm:inline">
-          Back to Home
-        </span>
+        <span className="hidden sm:inline">Back to Home</span>
       </motion.button>
 
       {/* =====================================================
@@ -243,7 +237,6 @@ const Login = () => {
           overflow-hidden
         "
       >
-
         {/* =================================================
             LEFT SIDE
         ================================================= */}
@@ -261,7 +254,6 @@ const Login = () => {
             justify-between
           "
         >
-
           {/* Decorative circles */}
 
           <div
@@ -289,11 +281,9 @@ const Login = () => {
           />
 
           <div className="relative">
-
             {/* Logo */}
 
             <div className="flex items-center gap-3">
-
               <div
                 className="
                   w-14
@@ -320,23 +310,17 @@ const Login = () => {
               </div>
 
               <div>
-
-                <h1 className="text-2xl font-bold">
-                  Holisticare
-                </h1>
+                <h1 className="text-2xl font-bold">Holisticare</h1>
 
                 <p className="text-xs text-primary-content/70">
                   HOMEOPATHIC WELLNESS
                 </p>
-
               </div>
-
             </div>
 
             {/* Heading */}
 
             <div className="mt-16">
-
               <p
                 className="
                   text-sm
@@ -371,20 +355,16 @@ const Login = () => {
                   leading-relaxed
                 "
               >
-                Sign in to manage your healthcare journey or
-                access your Holisticare practice management tools.
+                Sign in to manage your healthcare journey or access your
+                Holisticare practice management tools.
               </p>
-
             </div>
-
           </div>
 
           {/* Features */}
 
           <div className="relative space-y-4">
-
             <div className="flex items-center gap-4">
-
               <div
                 className="
                   w-10
@@ -400,19 +380,15 @@ const Login = () => {
               </div>
 
               <div>
-                <p className="font-semibold">
-                  Secure access
-                </p>
+                <p className="font-semibold">Secure access</p>
 
                 <p className="text-sm text-primary-content/60">
                   Your account stays protected.
                 </p>
               </div>
-
             </div>
 
             <div className="flex items-center gap-4">
-
               <div
                 className="
                   w-10
@@ -428,19 +404,14 @@ const Login = () => {
               </div>
 
               <div>
-                <p className="font-semibold">
-                  Connected healthcare
-                </p>
+                <p className="font-semibold">Connected healthcare</p>
 
                 <p className="text-sm text-primary-content/60">
                   Patients, doctors and clinics together.
                 </p>
               </div>
-
             </div>
-
           </div>
-
         </div>
 
         {/* =================================================
@@ -454,13 +425,10 @@ const Login = () => {
             lg:p-12
           "
         >
-
           {/* Mobile logo */}
 
           <div className="lg:hidden flex justify-center mb-7">
-
             <div className="text-center">
-
               <div
                 className="
                   mx-auto
@@ -489,18 +457,13 @@ const Login = () => {
                 />
               </div>
 
-              <h1 className="mt-2 text-xl font-bold">
-                Holisticare
-              </h1>
-
+              <h1 className="mt-2 text-xl font-bold">Holisticare</h1>
             </div>
-
           </div>
 
           {/* Heading */}
 
           <div className="text-center lg:text-left">
-
             <h2
               className="
                 text-3xl
@@ -519,7 +482,6 @@ const Login = () => {
             >
               Sign in to continue to Holisticare
             </p>
-
           </div>
 
           {/* =================================================
@@ -527,7 +489,6 @@ const Login = () => {
           ================================================= */}
 
           <div className="mt-7">
-
             <p
               className="
                 text-sm
@@ -545,7 +506,6 @@ const Login = () => {
                 gap-3
               "
             >
-
               {/* Patient */}
 
               <button
@@ -568,7 +528,6 @@ const Login = () => {
                   }
                 `}
               >
-
                 <div
                   className={`
                     w-10
@@ -589,10 +548,7 @@ const Login = () => {
                 </div>
 
                 <div>
-
-                  <p className="font-semibold text-sm">
-                    Patient
-                  </p>
+                  <p className="font-semibold text-sm">Patient</p>
 
                   <p
                     className="
@@ -605,9 +561,7 @@ const Login = () => {
                   >
                     Find & book care
                   </p>
-
                 </div>
-
               </button>
 
               {/* Doctor / Clinic */}
@@ -632,7 +586,6 @@ const Login = () => {
                   }
                 `}
               >
-
                 <div
                   className={`
                     w-10
@@ -653,10 +606,7 @@ const Login = () => {
                 </div>
 
                 <div>
-
-                  <p className="font-semibold text-sm">
-                    Doctor / Clinic
-                  </p>
+                  <p className="font-semibold text-sm">Doctor / Clinic</p>
 
                   <p
                     className="
@@ -669,13 +619,9 @@ const Login = () => {
                   >
                     Manage your practice
                   </p>
-
                 </div>
-
               </button>
-
             </div>
-
           </div>
 
           {/* =================================================
@@ -707,19 +653,11 @@ const Login = () => {
               FORM
           ================================================= */}
 
-          <form
-            onSubmit={handleSubmit}
-            className="mt-6"
-          >
-
+          <form onSubmit={handleSubmit} className="mt-6">
             {/* Email */}
 
             <fieldset className="fieldset">
-
-              <label
-                htmlFor="email"
-                className="fieldset-legend"
-              >
+              <label htmlFor="email" className="fieldset-legend">
                 Email Address
               </label>
 
@@ -738,19 +676,13 @@ const Login = () => {
                   h-12
                 "
               />
-
             </fieldset>
 
             {/* Password */}
 
             <fieldset className="fieldset mt-3">
-
               <div className="flex items-center justify-between">
-
-                <label
-                  htmlFor="password"
-                  className="fieldset-legend"
-                >
+                <label htmlFor="password" className="fieldset-legend">
                   Password
                 </label>
 
@@ -766,19 +698,13 @@ const Login = () => {
                 >
                   Forgot password?
                 </button>
-
               </div>
 
               <div className="relative">
-
                 <input
                   id="password"
                   name="password"
-                  type={
-                    showPassword
-                      ? "text"
-                      : "password"
-                  }
+                  type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
                   placeholder="Enter your password"
                   value={formData.password}
@@ -794,9 +720,7 @@ const Login = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowPassword((current) => !current)
-                  }
+                  onClick={() => setShowPassword((current) => !current)}
                   className="
                     absolute
                     right-3
@@ -807,21 +731,11 @@ const Login = () => {
                     btn-sm
                     btn-square
                   "
-                  aria-label={
-                    showPassword
-                      ? "Hide password"
-                      : "Show password"
-                  }
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? (
-                    <FaEyeSlash />
-                  ) : (
-                    <FaEye />
-                  )}
+                  {showPassword ? <FaEyeSlash /> : <FaEye />}
                 </button>
-
               </div>
-
             </fieldset>
 
             {/* Remember */}
@@ -836,7 +750,6 @@ const Login = () => {
                 text-sm
               "
             >
-
               <input
                 type="checkbox"
                 name="remember"
@@ -849,10 +762,7 @@ const Login = () => {
                 "
               />
 
-              <span className="text-base-content/60">
-                Remember me
-              </span>
-
+              <span className="text-base-content/60">Remember me</span>
             </label>
 
             {/* Login */}
@@ -872,38 +782,28 @@ const Login = () => {
                 shadow-primary/20
               "
             >
-
               {loading ? (
                 <>
                   <span className="loading loading-spinner loading-sm" />
-
                   Signing in...
                 </>
               ) : (
                 <>
                   <FaSignInAlt />
-
                   Sign In
                 </>
               )}
-
             </button>
-
           </form>
 
           {/* =================================================
               REGISTER
           ================================================= */}
 
-          <div className="divider my-7 opacity-30">
-            OR
-          </div>
+          <div className="divider my-7 opacity-30">OR</div>
 
           <div className="text-center text-sm">
-
-            <span className="text-base-content/50">
-              Don't have an account?
-            </span>
+            <span className="text-base-content/50">Don't have an account?</span>
 
             <button
               type="button"
@@ -917,7 +817,6 @@ const Login = () => {
             >
               Create account
             </button>
-
           </div>
 
           {/* =================================================
@@ -935,25 +834,20 @@ const Login = () => {
               text-center
             "
           >
-
             {userType === "patient" ? (
               <p className="text-xs text-base-content/50">
-                Sign in to discover doctors, clinics and manage
-                your appointments.
+                Sign in to discover doctors, clinics and manage your
+                appointments.
               </p>
             ) : (
               <p className="text-xs text-base-content/50">
-                Sign in to manage your patients, appointments,
-                medicines and billing.
+                Sign in to manage your patients, appointments, medicines and
+                billing.
               </p>
             )}
-
           </div>
-
         </div>
-
       </motion.div>
-
     </main>
   );
 };

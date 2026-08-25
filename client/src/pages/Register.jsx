@@ -20,8 +20,7 @@ const Register = () => {
   const [accountType, setAccountType] = useState("patient");
 
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] =
-    useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -105,9 +104,7 @@ const Register = () => {
     }
 
     if (!formData.agree) {
-      setError(
-        "Please agree to the Terms of Service and Privacy Policy."
-      );
+      setError("Please agree to the Terms of Service and Privacy Policy.");
       return;
     }
 
@@ -149,9 +146,7 @@ const Register = () => {
       */
 
       // Temporary delay until your API is connected.
-      await new Promise((resolve) =>
-        setTimeout(resolve, 800)
-      );
+      await new Promise((resolve) => setTimeout(resolve, 800));
 
       console.log("Registration data:", {
         firstName: formData.firstName,
@@ -161,12 +156,8 @@ const Register = () => {
         password: formData.password,
         accountType,
       });
-
     } catch (err) {
-      setError(
-        err.message ||
-          "Something went wrong. Please try again."
-      );
+      setError(err.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -187,7 +178,6 @@ const Register = () => {
         py-10
       "
     >
-
       {/* =====================================================
           BACKGROUND
       ===================================================== */}
@@ -249,9 +239,7 @@ const Register = () => {
       >
         <FaArrowLeft />
 
-        <span className="hidden sm:inline">
-          Back to Home
-        </span>
+        <span className="hidden sm:inline">Back to Home</span>
       </motion.button>
 
       {/* =====================================================
@@ -288,7 +276,6 @@ const Register = () => {
           overflow-hidden
         "
       >
-
         {/* =================================================
             LEFT SIDE
         ================================================= */}
@@ -306,7 +293,6 @@ const Register = () => {
             justify-between
           "
         >
-
           {/* Decorative circles */}
 
           <div
@@ -334,11 +320,9 @@ const Register = () => {
           />
 
           <div className="relative">
-
             {/* Logo */}
 
             <div className="flex items-center gap-3">
-
               <div
                 className="
                   w-14
@@ -365,23 +349,17 @@ const Register = () => {
               </div>
 
               <div>
-
-                <h1 className="text-2xl font-bold">
-                  Holisticare
-                </h1>
+                <h1 className="text-2xl font-bold">Holisticare</h1>
 
                 <p className="text-xs text-primary-content/70">
                   HOMEOPATHIC WELLNESS
                 </p>
-
               </div>
-
             </div>
 
             {/* Heading */}
 
             <div className="mt-16">
-
               <p
                 className="
                   text-sm
@@ -416,20 +394,16 @@ const Register = () => {
                   leading-relaxed
                 "
               >
-                Create your Holisticare account and connect with
-                homeopathic healthcare that works for you.
+                Create your Holisticare account and connect with homeopathic
+                healthcare that works for you.
               </p>
-
             </div>
-
           </div>
 
           {/* Features */}
 
           <div className="relative space-y-4">
-
             <div className="flex items-center gap-4">
-
               <div
                 className="
                   w-10
@@ -445,21 +419,15 @@ const Register = () => {
               </div>
 
               <div>
-
-                <p className="font-semibold">
-                  Secure account
-                </p>
+                <p className="font-semibold">Secure account</p>
 
                 <p className="text-sm text-primary-content/60">
                   Your information stays protected.
                 </p>
-
               </div>
-
             </div>
 
             <div className="flex items-center gap-4">
-
               <div
                 className="
                   w-10
@@ -475,21 +443,14 @@ const Register = () => {
               </div>
 
               <div>
-
-                <p className="font-semibold">
-                  Connected healthcare
-                </p>
+                <p className="font-semibold">Connected healthcare</p>
 
                 <p className="text-sm text-primary-content/60">
                   Patients, doctors and clinics together.
                 </p>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
 
         {/* =================================================
@@ -503,13 +464,10 @@ const Register = () => {
             lg:p-12
           "
         >
-
           {/* Mobile logo */}
 
           <div className="lg:hidden flex justify-center mb-7">
-
             <div className="text-center">
-
               <div
                 className="
                   mx-auto
@@ -538,18 +496,13 @@ const Register = () => {
                 />
               </div>
 
-              <h1 className="mt-2 text-xl font-bold">
-                Holisticare
-              </h1>
-
+              <h1 className="mt-2 text-xl font-bold">Holisticare</h1>
             </div>
-
           </div>
 
           {/* Heading */}
 
           <div className="text-center lg:text-left">
-
             <h2
               className="
                 text-3xl
@@ -568,7 +521,6 @@ const Register = () => {
             >
               Join Holisticare today
             </p>
-
           </div>
 
           {/* =================================================
@@ -576,7 +528,6 @@ const Register = () => {
           ================================================= */}
 
           <div className="mt-7">
-
             <p
               className="
                 text-sm
@@ -595,14 +546,11 @@ const Register = () => {
                 gap-3
               "
             >
-
               {/* Patient */}
 
               <button
                 type="button"
-                onClick={() =>
-                  selectAccountType("patient")
-                }
+                onClick={() => selectAccountType("patient")}
                 className={`
                   flex
                   items-center
@@ -619,7 +567,6 @@ const Register = () => {
                   }
                 `}
               >
-
                 <div
                   className={`
                     w-9
@@ -640,26 +587,17 @@ const Register = () => {
                 </div>
 
                 <div>
+                  <p className="font-semibold text-sm">Patient</p>
 
-                  <p className="font-semibold text-sm">
-                    Patient
-                  </p>
-
-                  <p className="text-xs opacity-50">
-                    Find care
-                  </p>
-
+                  <p className="text-xs opacity-50">Find care</p>
                 </div>
-
               </button>
 
               {/* Doctor */}
 
               <button
                 type="button"
-                onClick={() =>
-                  selectAccountType("doctor")
-                }
+                onClick={() => selectAccountType("doctor")}
                 className={`
                   flex
                   items-center
@@ -676,7 +614,6 @@ const Register = () => {
                   }
                 `}
               >
-
                 <div
                   className={`
                     w-9
@@ -697,26 +634,17 @@ const Register = () => {
                 </div>
 
                 <div>
+                  <p className="font-semibold text-sm">Doctor</p>
 
-                  <p className="font-semibold text-sm">
-                    Doctor
-                  </p>
-
-                  <p className="text-xs opacity-50">
-                    Manage patients
-                  </p>
-
+                  <p className="text-xs opacity-50">Manage patients</p>
                 </div>
-
               </button>
 
               {/* Clinic */}
 
               <button
                 type="button"
-                onClick={() =>
-                  selectAccountType("clinic")
-                }
+                onClick={() => selectAccountType("clinic")}
                 className={`
                   flex
                   items-center
@@ -733,7 +661,6 @@ const Register = () => {
                   }
                 `}
               >
-
                 <div
                   className={`
                     w-9
@@ -754,21 +681,12 @@ const Register = () => {
                 </div>
 
                 <div>
+                  <p className="font-semibold text-sm">Clinic</p>
 
-                  <p className="font-semibold text-sm">
-                    Clinic
-                  </p>
-
-                  <p className="text-xs opacity-50">
-                    Manage clinic
-                  </p>
-
+                  <p className="text-xs opacity-50">Manage clinic</p>
                 </div>
-
               </button>
-
             </div>
-
           </div>
 
           {/* =================================================
@@ -800,11 +718,7 @@ const Register = () => {
               FORM
           ================================================= */}
 
-          <form
-            onSubmit={handleSubmit}
-            className="mt-5"
-          >
-
+          <form onSubmit={handleSubmit} className="mt-5">
             {/* Name */}
 
             <div
@@ -815,13 +729,8 @@ const Register = () => {
                 gap-3
               "
             >
-
               <fieldset className="fieldset">
-
-                <label
-                  htmlFor="firstName"
-                  className="fieldset-legend"
-                >
+                <label htmlFor="firstName" className="fieldset-legend">
                   First Name
                 </label>
 
@@ -840,15 +749,10 @@ const Register = () => {
                     h-11
                   "
                 />
-
               </fieldset>
 
               <fieldset className="fieldset">
-
-                <label
-                  htmlFor="lastName"
-                  className="fieldset-legend"
-                >
+                <label htmlFor="lastName" className="fieldset-legend">
                   Last Name
                 </label>
 
@@ -867,19 +771,13 @@ const Register = () => {
                     h-11
                   "
                 />
-
               </fieldset>
-
             </div>
 
             {/* Email */}
 
             <fieldset className="fieldset mt-2">
-
-              <label
-                htmlFor="email"
-                className="fieldset-legend"
-              >
+              <label htmlFor="email" className="fieldset-legend">
                 Email Address
               </label>
 
@@ -898,17 +796,12 @@ const Register = () => {
                   h-11
                 "
               />
-
             </fieldset>
 
             {/* Phone */}
 
             <fieldset className="fieldset mt-2">
-
-              <label
-                htmlFor="phone"
-                className="fieldset-legend"
-              >
+              <label htmlFor="phone" className="fieldset-legend">
                 Phone Number
               </label>
 
@@ -927,30 +820,20 @@ const Register = () => {
                   h-11
                 "
               />
-
             </fieldset>
 
             {/* Password */}
 
             <fieldset className="fieldset mt-2">
-
-              <label
-                htmlFor="password"
-                className="fieldset-legend"
-              >
+              <label htmlFor="password" className="fieldset-legend">
                 Password
               </label>
 
               <div className="relative">
-
                 <input
                   id="password"
                   name="password"
-                  type={
-                    showPassword
-                      ? "text"
-                      : "password"
-                  }
+                  type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   placeholder="Create a password"
                   value={formData.password}
@@ -966,11 +849,7 @@ const Register = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowPassword(
-                      (current) => !current
-                    )
-                  }
+                  onClick={() => setShowPassword((current) => !current)}
                   className="
                     absolute
                     right-2
@@ -981,48 +860,29 @@ const Register = () => {
                     btn-sm
                     btn-square
                   "
-                  aria-label={
-                    showPassword
-                      ? "Hide password"
-                      : "Show password"
-                  }
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? (
-                    <FaEyeSlash />
-                  ) : (
-                    <FaEye />
-                  )}
+                  {showPassword ? <FaEyeSlash /> : <FaEye />}
                 </button>
-
               </div>
 
               <p className="text-xs text-base-content/40 mt-1">
                 Use at least 8 characters.
               </p>
-
             </fieldset>
 
             {/* Confirm Password */}
 
             <fieldset className="fieldset mt-2">
-
-              <label
-                htmlFor="confirmPassword"
-                className="fieldset-legend"
-              >
+              <label htmlFor="confirmPassword" className="fieldset-legend">
                 Confirm Password
               </label>
 
               <div className="relative">
-
                 <input
                   id="confirmPassword"
                   name="confirmPassword"
-                  type={
-                    showConfirmPassword
-                      ? "text"
-                      : "password"
-                  }
+                  type={showConfirmPassword ? "text" : "password"}
                   autoComplete="new-password"
                   placeholder="Confirm your password"
                   value={formData.confirmPassword}
@@ -1038,11 +898,7 @@ const Register = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowConfirmPassword(
-                      (current) => !current
-                    )
-                  }
+                  onClick={() => setShowConfirmPassword((current) => !current)}
                   className="
                     absolute
                     right-2
@@ -1054,20 +910,12 @@ const Register = () => {
                     btn-square
                   "
                   aria-label={
-                    showConfirmPassword
-                      ? "Hide password"
-                      : "Show password"
+                    showConfirmPassword ? "Hide password" : "Show password"
                   }
                 >
-                  {showConfirmPassword ? (
-                    <FaEyeSlash />
-                  ) : (
-                    <FaEye />
-                  )}
+                  {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
                 </button>
-
               </div>
-
             </fieldset>
 
             {/* =================================================
@@ -1083,7 +931,6 @@ const Register = () => {
                 cursor-pointer
               "
             >
-
               <input
                 type="checkbox"
                 name="agree"
@@ -1105,7 +952,6 @@ const Register = () => {
                 "
               >
                 I agree to the{" "}
-
                 <button
                   type="button"
                   className="
@@ -1114,10 +960,8 @@ const Register = () => {
                   "
                 >
                   Terms of Service
-                </button>
-
-                {" "}and{" "}
-
+                </button>{" "}
+                and{" "}
                 <button
                   type="button"
                   className="
@@ -1127,10 +971,8 @@ const Register = () => {
                 >
                   Privacy Policy
                 </button>
-
                 .
               </span>
-
             </label>
 
             {/* =================================================
@@ -1152,35 +994,27 @@ const Register = () => {
                 shadow-primary/20
               "
             >
-
               {loading ? (
                 <>
                   <span className="loading loading-spinner loading-sm" />
-
                   Creating account...
                 </>
               ) : (
                 <>
                   <FaUserPlus />
-
                   Create Account
                 </>
               )}
-
             </button>
-
           </form>
 
           {/* =================================================
               LOGIN
           ================================================= */}
 
-          <div className="divider my-6 opacity-30">
-            OR
-          </div>
+          <div className="divider my-6 opacity-30">OR</div>
 
           <div className="text-center text-sm">
-
             <span className="text-base-content/50">
               Already have an account?
             </span>
@@ -1197,7 +1031,6 @@ const Register = () => {
             >
               Sign In
             </button>
-
           </div>
 
           {/* =================================================
@@ -1223,9 +1056,7 @@ const Register = () => {
               border-base-300
             "
           >
-
             <div className="flex gap-3">
-
               <div
                 className="
                   w-8
@@ -1243,7 +1074,6 @@ const Register = () => {
               </div>
 
               <p className="text-xs text-base-content/50 leading-5">
-
                 {accountType === "patient" &&
                   "Create a patient account to discover nearby homeopathic doctors and clinics and manage your appointments."}
 
@@ -1252,17 +1082,11 @@ const Register = () => {
 
                 {accountType === "clinic" &&
                   "Create a clinic account to manage your clinic, doctors, patients, appointments and billing."}
-
               </p>
-
             </div>
-
           </motion.div>
-
         </div>
-
       </motion.div>
-
     </main>
   );
 };

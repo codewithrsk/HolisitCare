@@ -27,9 +27,7 @@ const Header = () => {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === "light" ? "dark" : "light"
-    );
+    setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
   };
 
   /* =====================================================
@@ -94,7 +92,7 @@ const Header = () => {
           top-0
           left-0
           right-0
-          z-[1000]
+          z-1000
           w-full
           bg-base-100
           text-base-content
@@ -112,7 +110,6 @@ const Header = () => {
             lg:px-8
           "
         >
-
           {/* =================================================
               HEADER ROW
           ================================================= */}
@@ -125,7 +122,6 @@ const Header = () => {
               justify-between
             "
           >
-
             {/* =================================================
                 LOGO
             ================================================= */}
@@ -143,7 +139,6 @@ const Header = () => {
               "
               aria-label="Go to Holisticare home"
             >
-
               {/* Logo */}
 
               <div
@@ -179,7 +174,6 @@ const Header = () => {
               {/* Brand Name */}
 
               <div className="leading-none">
-
                 <div
                   className="
                     text-xl
@@ -189,9 +183,7 @@ const Header = () => {
                   "
                 >
                   Holisti
-                  <span className="text-primary">
-                    care
-                  </span>
+                  <span className="text-primary">care</span>
                 </div>
 
                 <div
@@ -207,9 +199,7 @@ const Header = () => {
                 >
                   HOMEOPATHIC WELLNESS & CLINIC MANAGEMENT
                 </div>
-
               </div>
-
             </button>
 
             {/* =================================================
@@ -224,14 +214,11 @@ const Header = () => {
                 gap-1
               "
             >
-
               {/* Home */}
 
               <button
                 type="button"
-                onClick={() =>
-                  handleNavigation("home")
-                }
+                onClick={() => handleNavigation("home")}
                 className="
                   px-4
                   py-2
@@ -248,9 +235,7 @@ const Header = () => {
 
               <button
                 type="button"
-                onClick={() =>
-                  handleNavigation("services")
-                }
+                onClick={() => handleNavigation("services")}
                 className="
                   px-4
                   py-2
@@ -267,9 +252,7 @@ const Header = () => {
 
               <button
                 type="button"
-                onClick={() =>
-                  handleNavigation("doctors")
-                }
+                onClick={() => handleNavigation("doctors")}
                 className="
                   px-4
                   py-2
@@ -286,9 +269,7 @@ const Header = () => {
 
               <button
                 type="button"
-                onClick={() =>
-                  handleNavigation("about")
-                }
+                onClick={() => handleNavigation("about")}
                 className="
                   px-4
                   py-2
@@ -305,9 +286,7 @@ const Header = () => {
 
               <button
                 type="button"
-                onClick={() =>
-                  handleNavigation("contact")
-                }
+                onClick={() => handleNavigation("contact")}
                 className="
                   px-4
                   py-2
@@ -319,7 +298,6 @@ const Header = () => {
               >
                 Contact
               </button>
-
             </nav>
 
             {/* =================================================
@@ -334,7 +312,6 @@ const Header = () => {
                 gap-2
               "
             >
-
               {/* Theme */}
 
               <button
@@ -349,20 +326,14 @@ const Header = () => {
                   border-base-content/10
                 "
               >
-                {theme === "light" ? (
-                  <FaMoon />
-                ) : (
-                  <FaSun />
-                )}
+                {theme === "light" ? <FaMoon /> : <FaSun />}
               </button>
 
               {/* Login */}
 
               <button
                 type="button"
-                onClick={() =>
-                  navigate("/login")
-                }
+                onClick={() => navigate("/login")}
                 className="
                   btn
                   btn-outline
@@ -376,9 +347,7 @@ const Header = () => {
 
               <button
                 type="button"
-                onClick={() =>
-                  navigate("/register")
-                }
+                onClick={() => navigate("/register")}
                 className="
                   btn
                   btn-outline
@@ -392,9 +361,7 @@ const Header = () => {
 
               <button
                 type="button"
-                onClick={() =>
-                  navigate("/appointment")
-                }
+                onClick={() => navigate("/appointment")}
                 className="
                   btn
                   btn-primary
@@ -404,10 +371,8 @@ const Header = () => {
                 "
               >
                 <FaCalendarCheck />
-
                 Book Appointment
               </button>
-
             </div>
 
             {/* =================================================
@@ -416,11 +381,7 @@ const Header = () => {
 
             <button
               type="button"
-              onClick={() =>
-                setMenuOpen(
-                  (current) => !current
-                )
-              }
+              onClick={() => setMenuOpen((current) => !current)}
               className="
                 btn
                 btn-square
@@ -435,7 +396,6 @@ const Header = () => {
                 <FaBars className="text-xl" />
               )}
             </button>
-
           </div>
 
           {/* =====================================================
@@ -451,7 +411,6 @@ const Header = () => {
                 py-4
               "
             >
-
               {/* Navigation */}
 
               <div
@@ -461,12 +420,9 @@ const Header = () => {
                   gap-1
                 "
               >
-
                 <button
                   type="button"
-                  onClick={() =>
-                    handleNavigation("home")
-                  }
+                  onClick={() => handleNavigation("home")}
                   className="
                     text-left
                     px-4
@@ -480,9 +436,7 @@ const Header = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    handleNavigation("services")
-                  }
+                  onClick={() => handleNavigation("services")}
                   className="
                     text-left
                     px-4
@@ -496,9 +450,7 @@ const Header = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    handleNavigation("doctors")
-                  }
+                  onClick={() => handleNavigation("doctors")}
                   className="
                     text-left
                     px-4
@@ -512,9 +464,7 @@ const Header = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    handleNavigation("about")
-                  }
+                  onClick={() => handleNavigation("about")}
                   className="
                     text-left
                     px-4
@@ -528,9 +478,7 @@ const Header = () => {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    handleNavigation("contact")
-                  }
+                  onClick={() => handleNavigation("contact")}
                   className="
                     text-left
                     px-4
@@ -541,7 +489,6 @@ const Header = () => {
                 >
                   Contact
                 </button>
-
               </div>
 
               <div className="divider opacity-20" />
@@ -560,7 +507,6 @@ const Header = () => {
                   mb-2
                 "
               >
-
                 {theme === "light" ? (
                   <>
                     <FaMoon />
@@ -572,7 +518,6 @@ const Header = () => {
                     Light Mode
                   </>
                 )}
-
               </button>
 
               {/* =================================================
@@ -632,13 +577,10 @@ const Header = () => {
                 "
               >
                 <FaCalendarCheck />
-
                 Book Appointment
               </button>
-
             </div>
           )}
-
         </div>
       </header>
 
@@ -656,7 +598,6 @@ const Header = () => {
         "
         aria-hidden="true"
       />
-
     </>
   );
 };

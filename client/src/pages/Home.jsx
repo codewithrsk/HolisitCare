@@ -24,12 +24,7 @@ import {
    Runs every time the element enters the viewport.
 ===================================================== */
 
-const Reveal = ({
-  children,
-  direction = "up",
-  delay = 0,
-  className = "",
-}) => {
+const Reveal = ({ children, direction = "up", delay = 0, className = "" }) => {
   const ref = React.useRef(null);
 
   const isInView = useInView(ref, {
@@ -95,10 +90,7 @@ const EmergencyButton = () => {
       let newBottom = 20;
 
       if (footerRect.top < viewportHeight) {
-        newBottom =
-          viewportHeight -
-          footerRect.top +
-          20;
+        newBottom = viewportHeight - footerRect.top + 20;
       }
 
       setBottomOffset(Math.max(20, newBottom));
@@ -115,27 +107,14 @@ const EmergencyButton = () => {
 
     updatePosition();
 
-    window.addEventListener(
-      "scroll",
-      handleScroll,
-      { passive: true }
-    );
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    window.addEventListener(
-      "resize",
-      handleScroll
-    );
+    window.addEventListener("resize", handleScroll);
 
     return () => {
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
+      window.removeEventListener("scroll", handleScroll);
 
-      window.removeEventListener(
-        "resize",
-        handleScroll
-      );
+      window.removeEventListener("resize", handleScroll);
     };
   }, []);
 
@@ -174,7 +153,7 @@ const EmergencyButton = () => {
       className="
         fixed
         right-5
-        z-[9999]
+        z-9999
         btn
         btn-error
         rounded-full
@@ -187,9 +166,7 @@ const EmergencyButton = () => {
     >
       <FaAmbulance />
 
-      <span className="hidden sm:inline">
-        Emergency
-      </span>
+      <span className="hidden sm:inline">Emergency</span>
     </motion.button>
   );
 };
@@ -210,7 +187,6 @@ const Home = () => {
         text-base-content
       "
     >
-
       {/* =====================================================
           HERO
       ===================================================== */}
@@ -226,7 +202,6 @@ const Home = () => {
           items-center
         "
       >
-
         {/* Background decoration */}
 
         <div
@@ -236,8 +211,8 @@ const Home = () => {
             top-20
             left-1/2
             -translate-x-1/2
-            w-[500px]
-            h-[500px]
+            w-125
+            h-125
             rounded-full
             bg-primary/10
             blur-[140px]
@@ -250,8 +225,8 @@ const Home = () => {
             absolute
             bottom-0
             right-0
-            w-[350px]
-            h-[350px]
+            w-87.5
+            h-87.5
             rounded-full
             bg-success/10
             blur-[120px]
@@ -268,7 +243,6 @@ const Home = () => {
             w-full
           "
         >
-
           <div
             className="
               grid
@@ -278,13 +252,11 @@ const Home = () => {
               items-center
             "
           >
-
             {/* =================================================
                 HERO LEFT
             ================================================= */}
 
             <Reveal direction="left">
-
               <div
                 className="
                   inline-flex
@@ -311,7 +283,6 @@ const Home = () => {
                     animate-pulse
                   "
                 />
-
                 Better care. Closer to you.
               </div>
 
@@ -326,12 +297,8 @@ const Home = () => {
                 "
               >
                 Find the right
-
                 <br />
-
-                <span className="text-primary">
-                  homeopathic care.
-                </span>
+                <span className="text-primary">homeopathic care.</span>
               </h1>
 
               <p
@@ -344,9 +311,9 @@ const Home = () => {
                   text-base-content/60
                 "
               >
-                Holisticare connects patients with nearby homeopathic
-                doctors and clinics, making it easier to discover,
-                compare and book care that fits their needs.
+                Holisticare connects patients with nearby homeopathic doctors
+                and clinics, making it easier to discover, compare and book care
+                that fits their needs.
               </p>
 
               {/* Hero buttons */}
@@ -360,7 +327,6 @@ const Home = () => {
                   gap-4
                 "
               >
-
                 <button
                   type="button"
                   onClick={() => navigate("/doctors")}
@@ -374,9 +340,7 @@ const Home = () => {
                   "
                 >
                   <FaSearch />
-
                   Find a Doctor
-
                   <FaArrowRight />
                 </button>
 
@@ -391,10 +355,8 @@ const Home = () => {
                   "
                 >
                   <FaClinicMedical />
-
                   Find a Clinic
                 </button>
-
               </div>
 
               {/* Trust */}
@@ -409,38 +371,24 @@ const Home = () => {
                   text-base-content/50
                 "
               >
-
                 <div className="flex items-center gap-2">
-
                   <FaShieldAlt className="text-success" />
-
                   Trusted healthcare discovery
-
                 </div>
 
                 <div className="flex items-center gap-2">
-
                   <FaMapMarkerAlt className="text-primary" />
-
                   Nearby doctors & clinics
-
                 </div>
-
               </div>
-
             </Reveal>
 
             {/* =================================================
                 HERO RIGHT
             ================================================= */}
 
-            <Reveal
-              direction="right"
-              delay={0.15}
-            >
-
-              <div className="relative max-w-[500px] lg:ml-auto">
-
+            <Reveal direction="right" delay={0.15}>
+              <div className="relative max-w-125 lg:ml-auto">
                 <div
                   className="
                     absolute
@@ -462,7 +410,6 @@ const Home = () => {
                     overflow-hidden
                   "
                 >
-
                   {/* Search header */}
 
                   <div
@@ -473,9 +420,7 @@ const Home = () => {
                       bg-base-100/60
                     "
                   >
-
                     <div className="flex items-center gap-3">
-
                       <div
                         className="
                           w-10
@@ -492,23 +437,16 @@ const Home = () => {
                       </div>
 
                       <div>
-
-                        <p className="font-semibold">
-                          Find care near you
-                        </p>
+                        <p className="font-semibold">Find care near you</p>
 
                         <p className="text-xs text-base-content/50">
                           Search doctors & clinics
                         </p>
-
                       </div>
-
                     </div>
-
                   </div>
 
                   <div className="p-5">
-
                     {/* Location */}
 
                     <div
@@ -523,13 +461,11 @@ const Home = () => {
                         border-base-300
                       "
                     >
-
                       <FaMapMarkerAlt className="text-primary" />
 
                       <span className="text-sm text-base-content/60">
                         Your location
                       </span>
-
                     </div>
 
                     {/* Doctor */}
@@ -546,9 +482,7 @@ const Home = () => {
                         transition
                       "
                     >
-
                       <div className="flex items-center gap-3">
-
                         <div
                           className="
                             w-12
@@ -566,7 +500,6 @@ const Home = () => {
                         </div>
 
                         <div className="flex-1">
-
                           <h3 className="font-semibold">
                             Homeopathic Specialist
                           </h3>
@@ -574,7 +507,6 @@ const Home = () => {
                           <p className="text-xs text-base-content/50">
                             Homeopathy • Nearby Clinic
                           </p>
-
                         </div>
 
                         <div
@@ -587,10 +519,8 @@ const Home = () => {
                           "
                         >
                           <FaStar />
-
                           4.8
                         </div>
-
                       </div>
 
                       <div
@@ -603,26 +533,17 @@ const Home = () => {
                           text-base-content/50
                         "
                       >
-
                         <span className="flex items-center gap-1">
-
                           <FaMapMarkerAlt />
-
                           Nearby
-
                         </span>
 
-                        <span className="text-success">
-                          Available today
-                        </span>
-
+                        <span className="text-success">Available today</span>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() =>
-                          navigate("/appointment")
-                        }
+                        onClick={() => navigate("/appointment")}
                         className="
                           btn
                           btn-primary
@@ -633,10 +554,8 @@ const Home = () => {
                         "
                       >
                         <FaCalendarCheck />
-
                         Book Appointment
                       </button>
-
                     </div>
 
                     {/* Clinic */}
@@ -651,9 +570,7 @@ const Home = () => {
                         border-base-300
                       "
                     >
-
                       <div className="flex items-center gap-3">
-
                         <div
                           className="
                             w-10
@@ -670,7 +587,6 @@ const Home = () => {
                         </div>
 
                         <div>
-
                           <h3 className="font-semibold text-sm">
                             Nearby Homeopathic Clinics
                           </h3>
@@ -678,25 +594,15 @@ const Home = () => {
                           <p className="text-xs text-base-content/50">
                             Compare clinics before booking
                           </p>
-
                         </div>
-
                       </div>
-
                     </div>
-
                   </div>
-
                 </div>
-
               </div>
-
             </Reveal>
-
           </div>
-
         </div>
-
       </section>
 
       {/* =====================================================
@@ -711,7 +617,6 @@ const Home = () => {
           border-base-300
         "
       >
-
         <div
           className="
             max-w-7xl
@@ -720,11 +625,8 @@ const Home = () => {
             sm:px-8
           "
         >
-
           <Reveal>
-
             <div className="max-w-2xl mb-14">
-
               <p
                 className="
                   text-sm
@@ -746,9 +648,7 @@ const Home = () => {
                 "
               >
                 One platform for better
-                <span className="text-primary">
-                  {" "}homeopathic care.
-                </span>
+                <span className="text-primary"> homeopathic care.</span>
               </h2>
 
               <p
@@ -758,13 +658,10 @@ const Home = () => {
                   text-base-content/60
                 "
               >
-                Holisticare brings patients, doctors and clinics
-                together while simplifying everyday healthcare
-                management.
+                Holisticare brings patients, doctors and clinics together while
+                simplifying everyday healthcare management.
               </p>
-
             </div>
-
           </Reveal>
 
           <div
@@ -775,11 +672,9 @@ const Home = () => {
               gap-5
             "
           >
-
             {/* Find doctors */}
 
             <Reveal delay={0.05}>
-
               <div
                 className="
                   card
@@ -792,9 +687,7 @@ const Home = () => {
                   transition
                 "
               >
-
                 <div className="card-body">
-
                   <div
                     className="
                       w-12
@@ -811,25 +704,19 @@ const Home = () => {
                     <FaSearch />
                   </div>
 
-                  <h3 className="card-title text-lg">
-                    Find Doctors
-                  </h3>
+                  <h3 className="card-title text-lg">Find Doctors</h3>
 
                   <p className="text-sm text-base-content/50">
-                    Discover homeopathic doctors based on location,
-                    availability and your healthcare needs.
+                    Discover homeopathic doctors based on location, availability
+                    and your healthcare needs.
                   </p>
-
                 </div>
-
               </div>
-
             </Reveal>
 
             {/* Clinics */}
 
             <Reveal delay={0.1}>
-
               <div
                 className="
                   card
@@ -842,9 +729,7 @@ const Home = () => {
                   transition
                 "
               >
-
                 <div className="card-body">
-
                   <div
                     className="
                       w-12
@@ -861,25 +746,19 @@ const Home = () => {
                     <FaClinicMedical />
                   </div>
 
-                  <h3 className="card-title text-lg">
-                    Discover Clinics
-                  </h3>
+                  <h3 className="card-title text-lg">Discover Clinics</h3>
 
                   <p className="text-sm text-base-content/50">
-                    Explore nearby homeopathic clinics and choose
-                    the one that works best for you.
+                    Explore nearby homeopathic clinics and choose the one that
+                    works best for you.
                   </p>
-
                 </div>
-
               </div>
-
             </Reveal>
 
             {/* Appointments */}
 
             <Reveal delay={0.15}>
-
               <div
                 className="
                   card
@@ -892,9 +771,7 @@ const Home = () => {
                   transition
                 "
               >
-
                 <div className="card-body">
-
                   <div
                     className="
                       w-12
@@ -911,25 +788,19 @@ const Home = () => {
                     <FaCalendarCheck />
                   </div>
 
-                  <h3 className="card-title text-lg">
-                    Book Appointments
-                  </h3>
+                  <h3 className="card-title text-lg">Book Appointments</h3>
 
                   <p className="text-sm text-base-content/50">
-                    Choose a convenient doctor and appointment
-                    time without unnecessary calls or waiting.
+                    Choose a convenient doctor and appointment time without
+                    unnecessary calls or waiting.
                   </p>
-
                 </div>
-
               </div>
-
             </Reveal>
 
             {/* Management */}
 
             <Reveal delay={0.2}>
-
               <div
                 className="
                   card
@@ -942,9 +813,7 @@ const Home = () => {
                   transition
                 "
               >
-
                 <div className="card-body">
-
                   <div
                     className="
                       w-12
@@ -961,36 +830,24 @@ const Home = () => {
                     <FaNotesMedical />
                   </div>
 
-                  <h3 className="card-title text-lg">
-                    Clinic Management
-                  </h3>
+                  <h3 className="card-title text-lg">Clinic Management</h3>
 
                   <p className="text-sm text-base-content/50">
-                    Doctors and clinics can manage patients,
-                    appointments, medicines and billing in one place.
+                    Doctors and clinics can manage patients, appointments,
+                    medicines and billing in one place.
                   </p>
-
                 </div>
-
               </div>
-
             </Reveal>
-
           </div>
-
         </div>
-
       </section>
 
       {/* =====================================================
           DOCTORS & CLINICS
       ===================================================== */}
 
-      <section
-        id="doctors"
-        className="py-24"
-      >
-
+      <section id="doctors" className="py-24">
         <div
           className="
             max-w-7xl
@@ -999,7 +856,6 @@ const Home = () => {
             sm:px-8
           "
         >
-
           <div
             className="
               grid
@@ -1008,11 +864,9 @@ const Home = () => {
               items-center
             "
           >
-
             {/* Left */}
 
             <Reveal direction="left">
-
               <div
                 className="
                   rounded-3xl
@@ -1023,7 +877,6 @@ const Home = () => {
                   sm:p-10
                 "
               >
-
                 <div
                   className="
                     w-14
@@ -1058,9 +911,9 @@ const Home = () => {
                     leading-relaxed
                   "
                 >
-                  Holisticare isn't only for patients. Doctors and
-                  clinics can use the platform to organize their
-                  practice and manage their everyday needs.
+                  Holisticare isn't only for patients. Doctors and clinics can
+                  use the platform to organize their practice and manage their
+                  everyday needs.
                 </p>
 
                 <div
@@ -1071,42 +924,30 @@ const Home = () => {
                     gap-4
                   "
                 >
-
                   <div className="flex items-center gap-3">
                     <FaUsers className="text-primary" />
-                    <span className="text-sm">
-                      Patient management
-                    </span>
+                    <span className="text-sm">Patient management</span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <FaCalendarCheck className="text-primary" />
-                    <span className="text-sm">
-                      Appointment management
-                    </span>
+                    <span className="text-sm">Appointment management</span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <FaPills className="text-primary" />
-                    <span className="text-sm">
-                      Medicine management
-                    </span>
+                    <span className="text-sm">Medicine management</span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <FaFileInvoiceDollar className="text-primary" />
-                    <span className="text-sm">
-                      Billing management
-                    </span>
+                    <span className="text-sm">Billing management</span>
                   </div>
-
                 </div>
 
                 <button
                   type="button"
-                  onClick={() =>
-                    navigate("/doctor/register")
-                  }
+                  onClick={() => navigate("/doctor/register")}
                   className="
                     btn
                     btn-primary
@@ -1115,23 +956,15 @@ const Home = () => {
                   "
                 >
                   Join Holisticare
-
                   <FaArrowRight />
                 </button>
-
               </div>
-
             </Reveal>
 
             {/* Right */}
 
-            <Reveal
-              direction="right"
-              delay={0.15}
-            >
-
+            <Reveal direction="right" delay={0.15}>
               <div>
-
                 <p
                   className="
                     text-sm
@@ -1153,12 +986,8 @@ const Home = () => {
                   "
                 >
                   Manage your practice.
-
                   <br />
-
-                  <span className="text-primary">
-                    Focus on your patients.
-                  </span>
+                  <span className="text-primary">Focus on your patients.</span>
                 </h2>
 
                 <p
@@ -1169,15 +998,13 @@ const Home = () => {
                     leading-relaxed
                   "
                 >
-                  From patient records to appointments, medicines
-                  and bills, Holisticare helps homeopathic doctors
-                  and clinics keep their daily operations organized.
+                  From patient records to appointments, medicines and bills,
+                  Holisticare helps homeopathic doctors and clinics keep their
+                  daily operations organized.
                 </p>
 
                 <div className="mt-8 space-y-5">
-
                   <div className="flex gap-4">
-
                     <div
                       className="
                         w-10
@@ -1195,21 +1022,15 @@ const Home = () => {
                     </div>
 
                     <div>
-
-                      <h3 className="font-semibold">
-                        Patient records
-                      </h3>
+                      <h3 className="font-semibold">Patient records</h3>
 
                       <p className="text-sm text-base-content/50 mt-1">
                         Keep important patient information organized.
                       </p>
-
                     </div>
-
                   </div>
 
                   <div className="flex gap-4">
-
                     <div
                       className="
                         w-10
@@ -1227,21 +1048,15 @@ const Home = () => {
                     </div>
 
                     <div>
-
-                      <h3 className="font-semibold">
-                        Medicine management
-                      </h3>
+                      <h3 className="font-semibold">Medicine management</h3>
 
                       <p className="text-sm text-base-content/50 mt-1">
                         Keep track of medicines and prescriptions.
                       </p>
-
                     </div>
-
                   </div>
 
                   <div className="flex gap-4">
-
                     <div
                       className="
                         w-10
@@ -1259,29 +1074,18 @@ const Home = () => {
                     </div>
 
                     <div>
-
-                      <h3 className="font-semibold">
-                        Simple billing
-                      </h3>
+                      <h3 className="font-semibold">Simple billing</h3>
 
                       <p className="text-sm text-base-content/50 mt-1">
                         Manage clinic bills and payment records.
                       </p>
-
                     </div>
-
                   </div>
-
                 </div>
-
               </div>
-
             </Reveal>
-
           </div>
-
         </div>
-
       </section>
 
       {/* =====================================================
@@ -1297,7 +1101,6 @@ const Home = () => {
           bg-base-200/50
         "
       >
-
         <div
           className="
             max-w-5xl
@@ -1307,9 +1110,7 @@ const Home = () => {
             text-center
           "
         >
-
           <Reveal>
-
             <div
               className="
                 mx-auto
@@ -1350,9 +1151,7 @@ const Home = () => {
               "
             >
               Making homeopathic care
-
               <br />
-
               <span className="text-primary">
                 easier to discover and manage.
               </span>
@@ -1368,27 +1167,19 @@ const Home = () => {
                 text-base-content/60
               "
             >
-              Holisticare is a platform designed to connect patients
-              with homeopathic doctors and clinics while providing
-              healthcare professionals with tools to manage their
-              practice efficiently.
+              Holisticare is a platform designed to connect patients with
+              homeopathic doctors and clinics while providing healthcare
+              professionals with tools to manage their practice efficiently.
             </p>
-
           </Reveal>
-
         </div>
-
       </section>
 
       {/* =====================================================
           CTA
       ===================================================== */}
 
-      <section
-        id="contact"
-        className="py-24"
-      >
-
+      <section id="contact" className="py-24">
         <div
           className="
             max-w-5xl
@@ -1397,9 +1188,7 @@ const Home = () => {
             sm:px-8
           "
         >
-
           <Reveal direction="scale">
-
             <div
               className="
                 relative
@@ -1411,7 +1200,6 @@ const Home = () => {
                 sm:p-14
               "
             >
-
               <div
                 className="
                   absolute
@@ -1437,7 +1225,6 @@ const Home = () => {
               />
 
               <div className="relative">
-
                 <div
                   className="
                     flex
@@ -1448,9 +1235,7 @@ const Home = () => {
                     gap-8
                   "
                 >
-
                   <div>
-
                     <h2
                       className="
                         text-3xl
@@ -1468,10 +1253,9 @@ const Home = () => {
                         max-w-xl
                       "
                     >
-                      Discover nearby homeopathic doctors and clinics
-                      and book an appointment according to your needs.
+                      Discover nearby homeopathic doctors and clinics and book
+                      an appointment according to your needs.
                     </p>
-
                   </div>
 
                   <div
@@ -1482,12 +1266,9 @@ const Home = () => {
                       gap-3
                     "
                   >
-
                     <button
                       type="button"
-                      onClick={() =>
-                        navigate("/doctors")
-                      }
+                      onClick={() => navigate("/doctors")}
                       className="
                         btn
                         bg-white
@@ -1497,15 +1278,12 @@ const Home = () => {
                       "
                     >
                       <FaSearch />
-
                       Find a Doctor
                     </button>
 
                     <button
                       type="button"
-                      onClick={() =>
-                        navigate("/appointment")
-                      }
+                      onClick={() => navigate("/appointment")}
                       className="
                         btn
                         btn-outline
@@ -1516,22 +1294,14 @@ const Home = () => {
                       "
                     >
                       <FaCalendarCheck />
-
                       Book Appointment
                     </button>
-
                   </div>
-
                 </div>
-
               </div>
-
             </div>
-
           </Reveal>
-
         </div>
-
       </section>
 
       {/* =====================================================
@@ -1539,7 +1309,6 @@ const Home = () => {
       ===================================================== */}
 
       <EmergencyButton />
-
     </main>
   );
 };
