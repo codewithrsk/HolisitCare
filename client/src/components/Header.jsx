@@ -1,506 +1,491 @@
-import { motion, AnimatePresence } from "motion/react";
-import { useEffect, useState } from "react";
-
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
-  FaHeartbeat,
-  FaCalendarCheck,
-  FaBars,
   FaSun,
   FaMoon,
+  FaCalendarCheck,
+  FaBars,
   FaTimes,
-  FaUserMd,
 } from "react-icons/fa";
 
 const Header = () => {
+  const navigate = useNavigate();
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("holisticare-theme") || "light";
+  });
+
   /* =====================================================
      THEME
   ===================================================== */
 
-  const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem("theme") === "black";
-  });
-
-  /* =====================================================
-     MOBILE MENU
-  ===================================================== */
-
-  const [mobileMenu, setMobileMenu] = useState(false);
-
-  /* =====================================================
-     APPLY THEME
-  ===================================================== */
-
   useEffect(() => {
-    const theme = darkMode ? "black" : "light";
-
     document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("holisticare-theme", theme);
+  }, [theme]);
 
-    localStorage.setItem("theme", theme);
-  }, [darkMode]);
+  const toggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === "light" ? "black" : "light"
+    );
+  };
 
   /* =====================================================
      CLOSE MOBILE MENU
   ===================================================== */
 
-  const closeMobileMenu = () => {
-    setMobileMenu(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
   };
 
   /* =====================================================
-     NAVIGATION
+     SCROLL NAVIGATION
   ===================================================== */
 
-  const navigation = [
-    {
-      name: "Home",
-      href: "#home",
-    },
-    {
-      name: "Services",
-      href: "#services",
-    },
-    {
-      name: "Doctors",
-      href: "#doctors",
-    },
-    {
-      name: "About",
-      href: "#about",
-    },
-    {
-      name: "Contact",
-      href: "#contact",
-    },
-  ];
+  const handleNavigation = (sectionId) => {
+    closeMenu();
+
+    const element = document.getElementById(sectionId);
+
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
 
   return (
-    <>
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
+    <header
+      className="
+        fixed
+        top-0
+        left-0
+        right-0
+        z-[1000]
+        border-b
+        border-base-content/10
+        bg-base-100/95
+        backdrop-blur-xl
+        text-base-content
+      "
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <header className="sticky top-0 z-[1000] w-full border-b border-base-200 bg-base-100/90 backdrop-blur-xl">
-
-        <div className="navbar min-h-16 lg:min-h-[72px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="h-20 flex items-center justify-between">
 
           {/* =================================================
               LOGO
           ================================================= */}
 
-          <div className="flex-1">
+          <button
+            type="button"
+            onClick={() => {
+              closeMenu();
+              handleNavigation("home");
+            }}
+            className="
+              flex
+              items-center
+              gap-3
+              shrink-0
+              text-left
+            "
+          >
 
-            <motion.a
-              href="#home"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2 sm:gap-3"
+            {/* Holisticare emblem */}
+
+            <div
+              className="
+                w-11
+                h-11
+                sm:w-12
+                sm:h-12
+                rounded-xl
+                bg-white
+                border
+                border-base-content/10
+                shadow-sm
+                flex
+                items-center
+                justify-center
+                overflow-hidden
+              "
             >
+              <img
+                src="/holisticare-logo.png"
+                alt="Holisticare Logo"
+                className="
+                  w-full
+                  h-full
+                  object-contain
+                  p-1
+                "
+              />
+            </div>
 
-              {/* Logo Icon */}
+            {/* Brand */}
 
-              <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary text-primary-content shadow-sm">
+            <div className="leading-none">
 
-                <FaHeartbeat
-                  size={18}
-                  className="sm:w-5 sm:h-5"
-                />
-
+              <div
+                className="
+                  text-xl
+                  sm:text-2xl
+                  font-bold
+                  tracking-tight
+                "
+              >
+                Holisti<span className="text-primary">care</span>
               </div>
 
-              {/* Logo Text */}
-
-              <div className="leading-none">
-
-                <span className="text-lg sm:text-xl font-bold">
-                  Medi
-                </span>
-
-                <span className="text-lg sm:text-xl font-bold text-primary">
-                  Care
-                </span>
-
+              <div
+                className="
+                  hidden
+                  sm:block
+                  text-[9px]
+                  mt-1
+                  text-base-content/50
+                  tracking-wide
+                  whitespace-nowrap
+                "
+              >
+                HOMEOPATHIC WELLNESS & CLINIC MANAGEMENT
               </div>
 
-            </motion.a>
+            </div>
 
-          </div>
+          </button>
 
           {/* =================================================
               DESKTOP NAVIGATION
           ================================================= */}
 
-          <nav className="hidden lg:flex">
+          <nav className="hidden lg:flex items-center gap-1">
 
-            <ul className="menu menu-horizontal items-center gap-1">
+            <button
+              type="button"
+              onClick={() => handleNavigation("home")}
+              className="
+                px-4
+                py-2
+                rounded-lg
+                font-medium
+                hover:bg-base-content/10
+                transition
+              "
+            >
+              Home
+            </button>
 
-              {navigation.map((item) => (
+            <button
+              type="button"
+              onClick={() => handleNavigation("services")}
+              className="
+                px-4
+                py-2
+                rounded-lg
+                font-medium
+                hover:bg-base-content/10
+                transition
+              "
+            >
+              Services
+            </button>
 
-                <li key={item.name}>
+            <button
+              type="button"
+              onClick={() => handleNavigation("doctors")}
+              className="
+                px-4
+                py-2
+                rounded-lg
+                font-medium
+                hover:bg-base-content/10
+                transition
+              "
+            >
+              Doctors
+            </button>
 
-                  <a
-                    href={item.href}
-                    className="font-medium rounded-lg hover:text-primary transition-colors"
-                  >
-                    {item.name}
-                  </a>
+            <button
+              type="button"
+              onClick={() => handleNavigation("about")}
+              className="
+                px-4
+                py-2
+                rounded-lg
+                font-medium
+                hover:bg-base-content/10
+                transition
+              "
+            >
+              About
+            </button>
 
-                </li>
-
-              ))}
-
-            </ul>
+            <button
+              type="button"
+              onClick={() => handleNavigation("contact")}
+              className="
+                px-4
+                py-2
+                rounded-lg
+                font-medium
+                hover:bg-base-content/10
+                transition
+              "
+            >
+              Contact
+            </button>
 
           </nav>
 
           {/* =================================================
-              RIGHT SIDE
+              DESKTOP ACTIONS
           ================================================= */}
 
-          <div className="flex items-center justify-end gap-1 sm:gap-2 flex-1">
+          <div className="hidden md:flex items-center gap-2">
 
-            {/* ===============================================
-                THEME TOGGLE
-            =============================================== */}
+            {/* Theme */}
 
-            <motion.button
-              whileHover={{
-                scale: 1.08,
-              }}
-              whileTap={{
-                scale: 0.9,
-              }}
-              onClick={() => setDarkMode((prev) => !prev)}
-              className="btn btn-ghost btn-circle btn-sm sm:btn-md"
+            <button
+              type="button"
+              onClick={toggleTheme}
               aria-label="Toggle theme"
-              title={
-                darkMode
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-              }
+              className="
+                btn
+                btn-circle
+                btn-ghost
+                border
+                border-base-content/10
+                hover:bg-base-content/10
+              "
             >
-
-              <AnimatePresence mode="wait" initial={false}>
-
-                {darkMode ? (
-
-                  <motion.span
-                    key="sun"
-                    initial={{
-                      opacity: 0,
-                      rotate: -90,
-                      scale: 0.5,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      rotate: 0,
-                      scale: 1,
-                    }}
-                    exit={{
-                      opacity: 0,
-                      rotate: 90,
-                      scale: 0.5,
-                    }}
-                    transition={{
-                      duration: 0.2,
-                    }}
-                  >
-
-                    <FaSun
-                      className="text-warning"
-                      size={17}
-                    />
-
-                  </motion.span>
-
-                ) : (
-
-                  <motion.span
-                    key="moon"
-                    initial={{
-                      opacity: 0,
-                      rotate: 90,
-                      scale: 0.5,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      rotate: 0,
-                      scale: 1,
-                    }}
-                    exit={{
-                      opacity: 0,
-                      rotate: -90,
-                      scale: 0.5,
-                    }}
-                    transition={{
-                      duration: 0.2,
-                    }}
-                  >
-
-                    <FaMoon size={17} />
-
-                  </motion.span>
-
-                )}
-
-              </AnimatePresence>
-
-            </motion.button>
-
-            {/* ===============================================
-                DESKTOP LOGIN
-            =============================================== */}
-
-            <button className="btn btn-ghost hidden md:flex">
-
-              Login
-
+              {theme === "light" ? (
+                <FaMoon />
+              ) : (
+                <FaSun />
+              )}
             </button>
 
-            {/* ===============================================
-                DESKTOP APPOINTMENT
-            =============================================== */}
+            {/* Login */}
 
-            <motion.button
-              whileHover={{
-                scale: 1.03,
-              }}
-              whileTap={{
-                scale: 0.97,
-              }}
-              className="btn btn-primary rounded-xl hidden md:flex"
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              className="
+                btn
+                btn-outline
+                px-5
+                font-semibold
+              "
             >
+              Login
+            </button>
 
+            {/* Appointment */}
+
+            <button
+              type="button"
+              onClick={() => navigate("/appointment")}
+              className="
+                btn
+                btn-primary
+                px-5
+                rounded-xl
+                font-semibold
+                shadow-lg
+                shadow-primary/20
+              "
+            >
               <FaCalendarCheck />
-
-              <span className="hidden lg:inline">
-                Book Appointment
-              </span>
-
-              <span className="lg:hidden">
-                Book
-              </span>
-
-            </motion.button>
-
-            {/* ===============================================
-                MOBILE MENU BUTTON
-            =============================================== */}
-
-            <motion.button
-              whileTap={{
-                scale: 0.9,
-              }}
-              onClick={() => setMobileMenu((prev) => !prev)}
-              className="btn btn-ghost btn-circle lg:hidden"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenu}
-            >
-
-              <AnimatePresence mode="wait" initial={false}>
-
-                {mobileMenu ? (
-
-                  <motion.span
-                    key="close"
-                    initial={{
-                      opacity: 0,
-                      rotate: -90,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      rotate: 0,
-                    }}
-                    exit={{
-                      opacity: 0,
-                      rotate: 90,
-                    }}
-                  >
-
-                    <FaTimes size={20} />
-
-                  </motion.span>
-
-                ) : (
-
-                  <motion.span
-                    key="menu"
-                    initial={{
-                      opacity: 0,
-                      rotate: 90,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      rotate: 0,
-                    }}
-                    exit={{
-                      opacity: 0,
-                      rotate: -90,
-                    }}
-                  >
-
-                    <FaBars size={20} />
-
-                  </motion.span>
-
-                )}
-
-              </AnimatePresence>
-
-            </motion.button>
+              Book Appointment
+            </button>
 
           </div>
 
+          {/* =================================================
+              MOBILE MENU BUTTON
+          ================================================= */}
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((current) => !current)}
+            className="
+              btn
+              btn-square
+              btn-ghost
+              md:hidden
+            "
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? (
+              <FaTimes className="text-xl" />
+            ) : (
+              <FaBars className="text-xl" />
+            )}
+          </button>
+
         </div>
 
-      </header>
+        {/* =====================================================
+            MOBILE MENU
+        ===================================================== */}
 
-      {/* =====================================================
-          MOBILE NAVIGATION
-      ===================================================== */}
-
-      <AnimatePresence>
-
-        {mobileMenu && (
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: -20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: -20,
-            }}
-            transition={{
-              duration: 0.25,
-              ease: "easeOut",
-            }}
-            className="fixed top-16 sm:top-[72px] left-0 right-0 z-[999] lg:hidden"
+        {menuOpen && (
+          <div
+            className="
+              md:hidden
+              border-t
+              border-base-content/10
+              py-4
+            "
           >
 
-            <div className="mx-3 sm:mx-5 mt-2 rounded-2xl border border-base-200 bg-base-100 shadow-2xl overflow-hidden">
+            <div className="flex flex-col gap-1">
 
-              {/* ===========================================
-                  MOBILE LINKS
-              =========================================== */}
+              <button
+                type="button"
+                onClick={() => handleNavigation("home")}
+                className="
+                  text-left
+                  px-4
+                  py-3
+                  rounded-lg
+                  hover:bg-base-content/10
+                "
+              >
+                Home
+              </button>
 
-              <nav className="p-3">
+              <button
+                type="button"
+                onClick={() => handleNavigation("services")}
+                className="
+                  text-left
+                  px-4
+                  py-3
+                  rounded-lg
+                  hover:bg-base-content/10
+                "
+              >
+                Services
+              </button>
 
-                <ul className="menu gap-1 p-0">
+              <button
+                type="button"
+                onClick={() => handleNavigation("doctors")}
+                className="
+                  text-left
+                  px-4
+                  py-3
+                  rounded-lg
+                  hover:bg-base-content/10
+                "
+              >
+                Doctors
+              </button>
 
-                  {navigation.map((item, index) => (
+              <button
+                type="button"
+                onClick={() => handleNavigation("about")}
+                className="
+                  text-left
+                  px-4
+                  py-3
+                  rounded-lg
+                  hover:bg-base-content/10
+                "
+              >
+                About
+              </button>
 
-                    <motion.li
-                      key={item.name}
-                      initial={{
-                        opacity: 0,
-                        x: -15,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        x: 0,
-                      }}
-                      transition={{
-                        delay: index * 0.05,
-                      }}
-                    >
-
-                      <a
-                        href={item.href}
-                        onClick={closeMobileMenu}
-                        className="py-3 text-base font-medium rounded-xl hover:text-primary"
-                      >
-
-                        {item.name}
-
-                      </a>
-
-                    </motion.li>
-
-                  ))}
-
-                </ul>
-
-              </nav>
-
-              <div className="divider my-0 px-4" />
-
-              {/* ===========================================
-                  MOBILE ACTIONS
-              =========================================== */}
-
-              <div className="p-4 space-y-3">
-
-                {/* Login */}
-
-                <button
-                  onClick={closeMobileMenu}
-                  className="btn btn-outline w-full rounded-xl"
-                >
-
-                  <FaUserMd />
-
-                  Login
-
-                </button>
-
-                {/* Appointment */}
-
-                <motion.button
-                  whileTap={{
-                    scale: 0.97,
-                  }}
-                  onClick={closeMobileMenu}
-                  className="btn btn-primary w-full rounded-xl"
-                >
-
-                  <FaCalendarCheck />
-
-                  Book Appointment
-
-                </motion.button>
-
-              </div>
+              <button
+                type="button"
+                onClick={() => handleNavigation("contact")}
+                className="
+                  text-left
+                  px-4
+                  py-3
+                  rounded-lg
+                  hover:bg-base-content/10
+                "
+              >
+                Contact
+              </button>
 
             </div>
 
-          </motion.div>
+            <div className="divider opacity-20" />
 
+            {/* Theme */}
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="
+                btn
+                btn-outline
+                w-full
+                mb-2
+              "
+            >
+              {theme === "light" ? (
+                <>
+                  <FaMoon />
+                  Dark Mode
+                </>
+              ) : (
+                <>
+                  <FaSun />
+                  Light Mode
+                </>
+              )}
+            </button>
+
+            {/* Login */}
+
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                navigate("/login");
+              }}
+              className="
+                btn
+                btn-outline
+                w-full
+                mb-2
+              "
+            >
+              Login
+            </button>
+
+            {/* Appointment */}
+
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                navigate("/appointment");
+              }}
+              className="
+                btn
+                btn-primary
+                w-full
+              "
+            >
+              <FaCalendarCheck />
+              Book Appointment
+            </button>
+
+          </div>
         )}
 
-      </AnimatePresence>
-
-      {/* =====================================================
-          MOBILE BACKDROP
-      ===================================================== */}
-
-      <AnimatePresence>
-
-        {mobileMenu && (
-
-          <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            onClick={closeMobileMenu}
-            className="fixed inset-0 z-[998] bg-black/20 lg:hidden"
-          />
-
-        )}
-
-      </AnimatePresence>
-
-    </>
+      </div>
+    </header>
   );
 };
 
