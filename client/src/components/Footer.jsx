@@ -37,7 +37,6 @@ const Footer = () => {
         text-slate-100
       "
     >
-
       <div
         className="
           max-w-7xl
@@ -46,7 +45,6 @@ const Footer = () => {
           sm:px-8
         "
       >
-
         {/* =================================================
             MAIN FOOTER
         ================================================= */}
@@ -61,15 +59,12 @@ const Footer = () => {
             py-14
           "
         >
-
           {/* =================================================
               BRAND
           ================================================= */}
 
           <div className="lg:col-span-2">
-
             <div className="flex items-center gap-3">
-
               <div
                 className="
                   w-12
@@ -96,7 +91,6 @@ const Footer = () => {
               </div>
 
               <div>
-
                 <h2 className="text-2xl font-bold text-white">
                   Holisti<span className="text-primary">care</span>
                 </h2>
@@ -111,9 +105,7 @@ const Footer = () => {
                 >
                   HOMEOPATHIC WELLNESS & CLINIC MANAGEMENT
                 </p>
-
               </div>
-
             </div>
 
             <p
@@ -125,15 +117,14 @@ const Footer = () => {
                 text-slate-400
               "
             >
-              Holisticare connects patients with nearby homeopathic
-              doctors and clinics while helping healthcare professionals
-              manage patients, appointments, medicines and billing.
+              Holisticare connects patients with nearby homeopathic doctors and
+              clinics while helping healthcare professionals manage patients,
+              appointments, medicines and billing.
             </p>
 
             {/* Social */}
 
             <div className="flex gap-3 mt-6">
-
               <a
                 href="#"
                 aria-label="Facebook"
@@ -213,9 +204,7 @@ const Footer = () => {
               >
                 <FaLinkedinIn size={14} />
               </a>
-
             </div>
-
           </div>
 
           {/* =================================================
@@ -223,13 +212,9 @@ const Footer = () => {
           ================================================= */}
 
           <div>
-
-            <h3 className="font-bold text-white mb-5">
-              For Patients
-            </h3>
+            <h3 className="font-bold text-white mb-5">For Patients</h3>
 
             <ul className="space-y-3 text-sm">
-
               <li>
                 <button
                   type="button"
@@ -301,9 +286,7 @@ const Footer = () => {
                   Nearby Care
                 </button>
               </li>
-
             </ul>
-
           </div>
 
           {/* =================================================
@@ -311,13 +294,9 @@ const Footer = () => {
           ================================================= */}
 
           <div>
-
-            <h3 className="font-bold text-white mb-5">
-              Doctors & Clinics
-            </h3>
+            <h3 className="font-bold text-white mb-5">Doctors & Clinics</h3>
 
             <ul className="space-y-3 text-sm">
-
               <li>
                 <button
                   type="button"
@@ -385,9 +364,7 @@ const Footer = () => {
                   Manage Billing
                 </button>
               </li>
-
             </ul>
-
           </div>
 
           {/* =================================================
@@ -395,13 +372,9 @@ const Footer = () => {
           ================================================= */}
 
           <div>
-
-            <h3 className="font-bold text-white mb-5">
-              Holisticare
-            </h3>
+            <h3 className="font-bold text-white mb-5">Holisticare</h3>
 
             <ul className="space-y-3 text-sm">
-
               <li>
                 <button
                   type="button"
@@ -457,11 +430,8 @@ const Footer = () => {
                   Contact
                 </button>
               </li>
-
             </ul>
-
           </div>
-
         </div>
 
         {/* =================================================
@@ -481,7 +451,6 @@ const Footer = () => {
             gap-5
           "
         >
-
           <div
             className="
               flex
@@ -489,7 +458,6 @@ const Footer = () => {
               gap-6
             "
           >
-
             <a
               href="tel:+911234567890"
               className="
@@ -503,7 +471,6 @@ const Footer = () => {
               "
             >
               <FaPhoneAlt />
-
               +91 12345 67890
             </a>
 
@@ -520,10 +487,8 @@ const Footer = () => {
               "
             >
               <FaEnvelope />
-
               support@holisticare.com
             </a>
-
           </div>
 
           <div
@@ -536,10 +501,8 @@ const Footer = () => {
             "
           >
             <FaMapMarkerAlt />
-
             Connecting you with nearby care
           </div>
-
         </div>
 
         {/* =================================================
@@ -557,7 +520,6 @@ const Footer = () => {
             gap-4
           "
         >
-
           <p
             className="
               text-sm
@@ -575,7 +537,6 @@ const Footer = () => {
               text-sm
             "
           >
-
             <button
               type="button"
               className="
@@ -597,13 +558,9 @@ const Footer = () => {
             >
               Terms of Service
             </button>
-
           </div>
-
         </div>
-
       </div>
-
     </footer>
   );
 };
