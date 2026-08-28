@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { useNavigate } from "react-router-dom";
 
+
 import {
   FaSearch,
   FaMapMarkerAlt,

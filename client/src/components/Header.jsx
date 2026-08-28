@@ -7,6 +7,7 @@ import {
   FaBars,
   FaTimes,
 } from "react-icons/fa";
+import api from "../config/api";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -181,6 +182,9 @@ const Header = () => {
                     font-bold
                     tracking-tight
                   "
+                  onClick={async () => {
+                    const base = await api.get("/");
+                  }}
                 >
                   Holisti
                   <span className="text-primary">care</span>
