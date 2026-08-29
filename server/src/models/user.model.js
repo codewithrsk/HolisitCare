@@ -38,7 +38,7 @@ const UserSchema = mongoose.Schema(
     },
     userType: {
       type: String,
-      enum: ["admin", "customer", "restaurant", "rider"],
+      enum: ["admin", "pacent", "hospatal", "clinic"],
       required: true,
     },
   },
