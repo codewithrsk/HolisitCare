@@ -12,6 +12,8 @@ app.use(express.json());
 app.get("/",(req,res)=>{
     console.log("base url hit");
   res.status(200).json({ message: "Welcome to my Cravings Project" });
+
+  
     
     
 })
