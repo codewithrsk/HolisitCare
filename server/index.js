@@ -3,11 +3,14 @@ dotenv.config();
 import express from "express";
 import conectDB from "./src/config/db.config.js";
 import cors from "cors";
+import AuthRoute from "./src/routers/auth.route.js"
 
 const app = express();
 
 app.use(cors({ origin: process.env.FE_URL, credentials: true }));
 app.use(express.json());
+
+app.use("/auth",AuthRoute)
 
 app.get("/",(req,res)=>{
     console.log("base url hit");
