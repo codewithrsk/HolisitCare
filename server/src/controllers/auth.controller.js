@@ -59,41 +59,41 @@ export const RegisterUser = async (req, res, next) => {
   }
 };
 
-// export const LoginUser = async (req, res, next) => {
-//   try {
-//     const { email, password } = req.body;
+export const LoginUser = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
 
-//     if (!email || !password) {
-//       const error = new Error("All fields Required");
-//       error.statusCode = 400;
-//       return next(error);
-//     }
+    if (!email || !password) {
+      const error = new Error("All fields Required");
+      error.statusCode = 400;
+      return next(error);
+    }
 
-//     const existingUser = await User.findOne({ email });
-//     if (!existingUser) {
-//       const error = new Error("Email not registred");
-//       error.statusCode = 404;
-//       return next(error);
-//     }
+    const existingUser = await User.findOne({ email });
+    if (!existingUser) {
+      const error = new Error("Email not registred");
+      error.statusCode = 404;
+      return next(error);
+    }
 
-//     const isVerified = await bcrypt.compare(password, existingUser.password);
-//     if (!isVerified) {
-//       const error = new Error("Incorrect Password");
-//       error.statusCode = 401;
-//       return next(error);
-//     }
+    const isVerified = await bcrypt.compare(password, existingUser.password);
+    if (!isVerified) {
+      const error = new Error("Incorrect Password");
+      error.statusCode = 401;
+      return next(error);
+    }
 
-//     await genToken(existingUser, res);
+    await genToken(existingUser, res);
 
-//     res.status(200).json({
-//       message: "Welcome Back",
-//       data: existingUser,
-//     });
-//   } catch (error) {
-//     console.log(error.message);
-//     next();
-//   }
-// };
+    res.status(200).json({
+      message: "Welcome Back",
+      data: existingUser,
+    });
+  } catch (error) {
+    console.log(error.message);
+    next();
+  }
+};
 // export const Logout = (req, res) => {
 //   try {
 //     res.clearCookie("Oreo", { maxAge: 0 });
