@@ -6,8 +6,18 @@ import cors from "cors";
 import AuthRoute from "./src/routers/auth.route.js"
 
 const app = express();
+const allowedOrigins = (process.env.FE_URL || "http://localhost:5173")
+  .split("||")
+  .map((origin) => origin.trim());
 
-app.use(cors({ origin: process.env.FE_URL, credentials: true }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      callback(null, !origin || allowedOrigins.includes(origin));
+    },
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 app.use("/auth",AuthRoute)

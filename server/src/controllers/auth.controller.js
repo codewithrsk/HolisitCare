@@ -1,61 +1,56 @@
 import User from "../models/user.model.js";
-// import bcrypt from "bcrypt";
+import bcrypt from "bcrypt";
 // import { genToken, genOTPToken } from "../utils/auth.service.js";
 // import OTP from "../models/otp.model.js";
 
-import { sendOTPEmail } from "../utils/email.service.js";
+// import { sendOTPEmail } from "../utils/email.service.js";
 
-export const RegisterUser = async (req, res, next) => {
+export const RegisterUser = async (req, res) => {
   try {
-    const { fullName, email, password, phone, gender, dob, userType } =
-      req.body;
+    const { fullName, email, password, phone, userType } = req.body;
 
-    if (
-      !fullName ||
-      !email ||
-      !password ||
-      !phone ||
-      !gender ||
-      !dob ||
-      !userType
-    ) {
-      const error = new Error("All fields Required");
-      error.statusCode = 400;
-      return next(error);
+    if (!fullName?.trim() || !email?.trim() || !password || !phone?.trim() || !userType) {
+      return res.status(400).json({ message: "All fields are required." });
     }
 
-    const existingUser = await User.findOne({ email });
+    if (!["patient", "doctor", "clinic"].includes(userType)) {
+      return res.status(400).json({ message: "Invalid account type." });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
-      const error = new Error("Email already registred");
-      error.statusCode = 409;
-      return next(error);
+      return res.status(409).json({ message: "Email is already registered." });
     }
 
-    const photoUrl = `https://placehold.co/600x400?text=${fullName.charAt(0).toUpperCase()}`;
+    const normalizedName = fullName.trim();
+    const photoUrl = `https://placehold.co/600x400?text=${normalizedName.charAt(0).toUpperCase()}`;
 
     const photo = {
       url: photoUrl,
       publicId: null,
     };
 
-    const SALLT = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, SALLT);
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
 
-    const newUser = await User.create({
-      fullName,
-      email,
+    await User.create({
+      fullName: normalizedName,
+      email: normalizedEmail,
       password: hashedPassword,
-      phone,
-      gender,
-      dob,
+      phone: phone.trim(),
       photo,
       userType,
     });
 
-    res.status(201).json({ message: "User Created Successfully" });
+    return res.status(201).json({ message: "Account created successfully." });
   } catch (error) {
-    console.log(error.message);
-    next();
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "Email is already registered." });
+    }
+
+    console.error("Registration failed:", error);
+    return res.status(500).json({ message: "Registration failed. Please try again." });
   }
 };
 

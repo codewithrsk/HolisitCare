@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+import api from "../config/api";
 import {
   FaEye,
   FaEyeSlash,
@@ -110,54 +112,23 @@ const Register = () => {
 
     try {
       setLoading(true);
-
-      /*
-        ====================================================
-        CONNECT YOUR REGISTER API HERE
-        ====================================================
-
-        Example:
-
-        const response = await fetch("/user/register", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-          body: JSON.stringify({
-            firstName: formData.firstName,
-            lastName: formData.lastName,
-            email: formData.email,
-            phone: formData.phone,
-            password: formData.password,
-            accountType,
-          }),
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(
-            data.message || "Registration failed"
-          );
-        }
-
-        navigate("/login");
-      */
-
-      // Temporary delay until your API is connected.
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      console.log("Registration data:", {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-        phone: formData.phone,
+      const response = await api.post("/auth/register", {
+        fullName: `${formData.firstName.trim()} ${formData.lastName.trim()}`,
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
         password: formData.password,
-        accountType,
+        userType: accountType,
       });
+
+      toast.success(response.data.message || "Account created successfully.");
+      navigate("/login");
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      const message =
+        err.response?.data?.message ||
+        err.message ||
+        "Something went wrong. Please try again.";
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
